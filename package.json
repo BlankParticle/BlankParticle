@@ -11,7 +11,7 @@
     "format": "vp fmt",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
-    "deps": "vpx taze -r -w -I",
+    "deps": "vp dlx taze -r -w -I",
     "typecheck": "tsc && vpr -r typecheck"
   },
   "devDependencies": {
@@ -35,7 +35,7 @@
     },
     "runtime": {
       "name": "node",
-      "version": "^26.12.1"
+      "version": "^26.15.0"
     }
   }
 }

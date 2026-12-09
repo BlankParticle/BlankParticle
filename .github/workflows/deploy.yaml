@@ -16,8 +16,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.21.2
+      - uses: actions/checkout@v7.0.1
+      - uses: voidzero-dev/setup-vp@v1.22.0
         with:
           cache: true
       # www imports its content collections from the gitignored .source folder
@@ -30,7 +30,7 @@ jobs:
       - name: Format
         run: vp fmt --check
       - name: Deploy
-        run: vpr deploy --stage prod --yes
+        run: vpr deploy --yes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
