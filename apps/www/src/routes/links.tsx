@@ -1,10 +1,10 @@
-import { ArrowRightIcon, NotebookIcon } from "@blankparticle/ui/icons";
-import { cn } from "@blankparticle/ui/utils";
+import { NotebookIcon } from "@blankparticle/ui/icons";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ComponentType } from "react";
 
 import avatarUrl from "#/assets/avatar.webp";
 import { AppIcon } from "#/components/app-icon.tsx";
+import { PixelArrow } from "#/components/pixel-arrow.tsx";
 import { socials } from "#/lib/data.ts";
 import { personLd, seo } from "#/lib/site.ts";
 
@@ -35,9 +35,6 @@ const links: LinkEntry[] = [
   { label: "Blog", href: "/blog", to: "/blog", subtext: "blankparticle.com/blog", external: false, icon: NotebookIcon },
 ];
 
-/** Cards alternate the ink of their offset shadow */
-const cardInks = ["sticker-primary", "sticker-orange"];
-
 export const Route = createFileRoute("/links")({
   head: () => ({
     ...seo({ title: "links · blankparticle", description: pageDescription, path: "/links" }),
@@ -65,16 +62,13 @@ function LinksPage() {
         />
 
         <div className="reveal reveal-180 flex flex-col gap-1.5 text-center">
-          <h1 className="text-primary text-4xl font-extrabold">Rahul Mishra</h1>
+          <h1 className="text-foreground text-4xl font-extrabold">Rahul Mishra</h1>
           <p className="text-muted-foreground text-sm">{pageDescription}</p>
         </div>
 
         <ol className="flex w-full flex-col gap-4">
           {links.map((link, i) => {
-            const className = cn(
-              "group sticker sticker-lg sticker-press bg-card flex w-full items-center gap-3 rounded-xl px-5 py-3.5",
-              cardInks[i % cardInks.length],
-            );
+            const className = "group social w-full text-left";
             const content = (
               <>
                 {link.icon && (
@@ -86,11 +80,7 @@ function LinksPage() {
                   <span className="font-heading font-bold">{link.label}</span>
                   <span className="text-muted-foreground truncate text-xs">{link.subtext}</span>
                 </span>
-                <ArrowRightIcon
-                  weight="bold"
-                  className="text-orange-deep ml-auto size-5 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+                <PixelArrow external={link.external} />
               </>
             );
             return (

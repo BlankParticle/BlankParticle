@@ -34,7 +34,7 @@ export const Route = createRootRoute({
   component: RootLayout,
 });
 
-/** The masthead, backdrop and footer are mounted once here, so navigating only swaps the page inside */
+/** The masthead and footer are mounted once here, so navigating only swaps the page inside */
 function RootLayout() {
   return (
     <SiteLayout>
@@ -49,8 +49,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      {/* isolate, so the page backdrop's negative z-index stays above the body's paper colour */}
-      <body className="isolate">
+      <body>
         {children}
         <Scripts />
       </body>

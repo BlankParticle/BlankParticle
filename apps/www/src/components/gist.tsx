@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 
 import { GitHubIcon } from "#/assets/social-icons.tsx";
+import { PixelArrow } from "#/components/pixel-arrow.tsx";
 
 interface GistProps {
   filename: string;
@@ -36,7 +37,7 @@ export function Gist({ filename, href, children }: PropsWithChildren<GistProps>)
       <div className="gist-body">{children}</div>
       <footer className="rule-dots flex justify-end border-t-2 px-4 py-2.5">
         <a className="eyebrow link-dots text-orange-deep" href={href} target="_blank" rel="noopener noreferrer">
-          View the original gist <span aria-hidden="true">↗</span>
+          View the original gist <PixelArrow external />
         </a>
       </footer>
     </details>

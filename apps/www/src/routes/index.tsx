@@ -1,34 +1,23 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from "@blankparticle/ui/icons";
-import { Button } from "@blankparticle/ui/primitives/button.tsx";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import avatarUrl from "#/assets/avatar.webp";
+import avatar from "#/assets/avatar.webp";
+import calendar from "#/assets/calendar.png";
+import chat from "#/assets/chat.png";
+import flight from "#/assets/flight.png";
+import letter from "#/assets/letter.png";
+import notes from "#/assets/notes.png";
+import terminal from "#/assets/terminal.png";
 import { AppIcon } from "#/components/app-icon.tsx";
-import { Marquee } from "#/components/marquee.tsx";
-import { SectionHeading } from "#/components/section-heading.tsx";
-import { SocialLink, stickerInks } from "#/components/social-link.tsx";
+import { PixelArrow } from "#/components/pixel-arrow.tsx";
+import { PlanetSystem } from "#/components/planet-system.tsx";
 import { ContactDialog } from "#/components/social-modals.tsx";
 import { WorkHistory } from "#/components/work-history.tsx";
+import { postMeta } from "#/lib/blog-meta.ts";
 import { emailContact, type Contact } from "#/lib/contacts.ts";
 import { socials, workHistory } from "#/lib/data.ts";
 import { personLd, seo, SITE_DESCRIPTION, SITE_NAME } from "#/lib/site.ts";
-
-const tickerWords = [
-  "curious",
-  "tinkerer",
-  "builds for fun",
-  "open source",
-  "probably debugging",
-  "say hi",
-  "always learning",
-  "breaks things to fix them",
-  "loves a good refactor",
-  "ships it",
-  "reads the source",
-  "automates the boring",
-  "late night commits",
-];
+import { formatPostDate } from "#/lib/utils.ts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,105 +29,112 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: () => ({ age: new Date().getFullYear() - 2005 }),
   component: HomePage,
 });
 
 function HomePage() {
-  const { age } = Route.useLoaderData();
   const [openContact, setOpenContact] = useState<Contact | null>(null);
-
-  const stickers = socials.filter((x) => x.showAsSticker !== false);
-
   return (
     <>
-      <section className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
-        <div className="flex max-w-xl flex-col gap-5">
-          <p className="reveal reveal-90 eyebrow text-orange-deep">Hello, I'm</p>
-          <h1 className="reveal reveal-180 text-display text-primary font-extrabold">Rahul Mishra</h1>
-          <p className="reveal reveal-270 text-muted-foreground leading-relaxed">
-            also known as{" "}
-            <a href="/gh" rel="nofollow" className="marker text-foreground font-bold">
+      <section className="hero column">
+        <div className="intro">
+          <p className="text-xl font-semibold sm:text-2xl">Hey, I’m</p>
+          <div className="identity">
+            <img className="portrait" src={avatar} width={400} height={400} alt="Rahul Mishra’s profile picture" />
+            <h1>Rahul Mishra</h1>
+          </div>
+          <p className="bio">
+            A software engineer from India, also known as{" "}
+            <a href="/gh" rel="nofollow">
               @blankparticle
-            </a>{" "}
-            online. {/* rendered on the server, which may be a new year behind the visitor */}
-            {age} years old, software developer, and forever taking software apart to see how it works. Sometimes I
-            write about it on{" "}
-            <Link to="/blog" className="link-dots text-foreground font-bold">
-              the blog
-            </Link>{" "}
-            too.
+            </a>
+            . I build developer tools and love taking software apart to see how it works.
           </p>
-          <div className="reveal reveal-360 flex flex-wrap items-center gap-4 pt-2">
-            <Button variant="sticker-primary" size="xl" onClick={() => setOpenContact(emailContact)}>
+          <div className="actions">
+            <button type="button" onClick={() => setOpenContact(emailContact)}>
+              <img className="pixel" src={letter} alt="" />
               Email me
-            </Button>
-            <Button variant="sticker-accent" size="xl" nativeButton={false} render={<a href="/cal" rel="nofollow" />}>
+            </button>
+            <a href="/cal" rel="nofollow">
+              <img className="pixel" src={calendar} alt="" />
               Book a call
-            </Button>
-            <Button
-              variant="sticker"
-              size="xl"
-              nativeButton={false}
-              render={<a href="/resume" target="_blank" rel="nofollow noopener noreferrer" />}
-            >
-              Resume <ArrowUpRightIcon weight="bold" />
-            </Button>
+            </a>
+            <a href="/resume" target="_blank" rel="nofollow noopener noreferrer">
+              Resume <PixelArrow external />
+            </a>
           </div>
         </div>
-
-        <figure className="reveal reveal-270 relative order-first shrink-0 self-center md:order-0 md:self-auto">
-          <span className="halftone text-orange absolute -top-4 -right-5 size-28" aria-hidden="true" />
-          <span className="halftone text-primary absolute -bottom-4 -left-6 size-20" aria-hidden="true" />
-          <img
-            src={avatarUrl}
-            alt="Rahul Mishra"
-            width={400}
-            height={400}
-            fetchPriority="high"
-            className="relative size-44 rotate-3 transition-transform duration-300 ease-out select-none hover:rotate-0 sm:size-52"
-          />
-        </figure>
+        <PlanetSystem />
       </section>
-
-      <Marquee tickers={tickerWords} />
-
-      <section className="reveal reveal-540 flex flex-col">
-        <SectionHeading>Where I've worked</SectionHeading>
-        <WorkHistory items={workHistory} />
-      </section>
-
-      <section className="reveal reveal-630 flex flex-col">
-        <SectionHeading>Find me around</SectionHeading>
-        <div className="flex flex-wrap gap-x-3 gap-y-4">
-          {stickers.map(({ contact, ...social }, i) => (
-            <SocialLink
-              key={social.label}
-              name={social.label}
-              ink={stickerInks[i % stickerInks.length]!}
-              icon={
-                social.icon ? (
-                  <AppIcon className={social.iconBackground}>
-                    <social.icon />
-                  </AppIcon>
-                ) : null
-              }
-              {...(contact ? { onClick: () => setOpenContact(contact) } : { href: social.shortLink[0] })}
-            />
-          ))}
-          <Button
-            variant="outline"
-            size="lg"
-            className="group border-primary/60 text-primary hover:border-primary hover:bg-primary/8 rounded-full border-2 border-dashed bg-transparent px-4 font-semibold"
-            nativeButton={false}
-            render={<Link to="/links" />}
-          >
-            All my links
-            <ArrowRightIcon weight="bold" className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Button>
-        </div>
-      </section>
-
+      <div className="column chapters">
+        <section>
+          <div className="chapter-title">
+            <h2>
+              <img className="pixel" src={terminal} alt="" />
+              Experience
+            </h2>
+            <img src={flight} className="pixel flight" alt="" width={165} height={126} />
+          </div>
+          <WorkHistory items={workHistory} />
+        </section>
+        <section>
+          <div className="chapter-title">
+            <h2>
+              <img className="pixel" src={notes} alt="" />
+              Writing
+            </h2>
+            <Link to="/blog" className="more">
+              All posts <PixelArrow />
+            </Link>
+          </div>
+          <div>
+            {postMeta.slice(0, 3).map((post) => (
+              <Link key={post.slug} to="/blog/$slug" params={{ slug: post.slug }} className="post-row">
+                <span>{post.title}</span>
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                <PixelArrow />
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section>
+          <div className="chapter-title">
+            <h2>
+              <img className="pixel" src={chat} alt="" />
+              Elsewhere
+            </h2>
+            <Link to="/links" className="more">
+              All links <PixelArrow />
+            </Link>
+          </div>
+          <div className="connections">
+            {socials
+              .filter((social) => social.showOnHome !== false)
+              .map(({ label, contact, shortLink, icon: Icon, iconBackground }) => {
+                const content = (
+                  <>
+                    {Icon && (
+                      <AppIcon className={iconBackground}>
+                        <Icon />
+                      </AppIcon>
+                    )}
+                    {label}
+                  </>
+                );
+                return contact ? (
+                  <button type="button" key={label} onClick={() => setOpenContact(contact)}>
+                    {content}
+                  </button>
+                ) : (
+                  <a key={label} href={shortLink[0]} rel="nofollow">
+                    {content}
+                    <PixelArrow external />
+                  </a>
+                );
+              })}
+          </div>
+        </section>
+      </div>
       {socials.map(
         ({ contact }) =>
           contact && (

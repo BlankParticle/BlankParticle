@@ -1,55 +1,52 @@
-import { Button } from "@blankparticle/ui/primitives/button.tsx";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@blankparticle/ui/primitives/dialog.tsx";
+import type { ReactNode } from "react";
 
+import chat from "#/assets/chat.png";
+import letter from "#/assets/letter.png";
 import type { Contact } from "#/lib/contacts.ts";
 
 import { CopyButton } from "./copy-button.tsx";
+import { PixelArrow } from "./pixel-arrow.tsx";
 
-/** The contact's value in a copyable field; shared by the dialog and the standalone page */
-export function ContactValue({ contact }: { contact: Contact }) {
+export function ContactPanel({ contact, children }: { contact: Contact; children: ReactNode }) {
   return (
-    <div className="bg-muted flex items-center gap-3 rounded-lg border px-3 py-2">
-      <span className="min-w-0 truncate font-mono text-sm font-medium">{contact.value}</span>
-      <CopyButton value={contact.value} label={contact.copyLabel} />
+    <div className="contact-panel">
+      <div className="contact-sky">
+        <img className="pixel" width={48} height={48} src={contact.page === "/email" ? letter : chat} alt="" />
+      </div>
+      {children}
+      <div className="contact-value">
+        <span className="min-w-0 font-mono text-sm break-all select-all">{contact.value}</span>
+        <CopyButton value={contact.value} label={contact.copyLabel} />
+      </div>
+      <div className="contact-actions">
+        {contact.actions.map((action) => (
+          <a key={action.label} href={action.href} target="_blank" rel="noopener noreferrer">
+            {action.label}
+            <PixelArrow external />
+          </a>
+        ))}
+      </div>
     </div>
   );
-}
-
-/** The contact's "Open in …" buttons; the dialog and the standalone page each lay them out */
-export function ContactActions({ contact }: { contact: Contact }) {
-  return contact.actions.map((action) => (
-    <Button
-      key={action.label}
-      variant="sticker-primary"
-      size="lg"
-      className="h-10 w-full whitespace-nowrap sm:w-auto sm:flex-1"
-      nativeButton={false}
-      render={<a href={action.href} target="_blank" rel="noopener noreferrer" />}
-    >
-      {action.label}
-    </Button>
-  ));
 }
 
 export function ContactDialog({ open, onClose, contact }: { open: boolean; onClose: () => void; contact: Contact }) {
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{contact.title}</DialogTitle>
-          <DialogDescription>{contact.description}</DialogDescription>
-        </DialogHeader>
-        <ContactValue contact={contact} />
-        <DialogFooter className="flex-col">
-          <ContactActions contact={contact} />
-        </DialogFooter>
+      <DialogContent className="contact-dialog">
+        <ContactPanel contact={contact}>
+          <DialogHeader>
+            <DialogTitle>{contact.title}</DialogTitle>
+            <DialogDescription>{contact.description}</DialogDescription>
+          </DialogHeader>
+        </ContactPanel>
       </DialogContent>
     </Dialog>
   );

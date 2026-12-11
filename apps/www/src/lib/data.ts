@@ -71,7 +71,7 @@ export interface Social {
   label: string;
   url: string;
   shortLink: string[];
-  showAsSticker?: boolean;
+  showOnHome?: boolean;
   icon?: ComponentType;
   iconBackground?: string;
   /** opens a contact dialog instead of linking out */
@@ -120,14 +120,14 @@ export const socials: Social[] = [
     icon: CalendarBlankIcon,
     url: "https://cal.com/blankparticle",
     shortLink: ["/cal"],
-    showAsSticker: false,
+    showOnHome: false,
   },
   {
     label: "Resume",
     icon: FileTextIcon,
     url: "https://blankparticle.com/docs/resume.pdf",
     shortLink: ["/resume"],
-    showAsSticker: false,
+    showOnHome: false,
   },
 ];
 
